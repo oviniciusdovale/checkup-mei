@@ -23,6 +23,14 @@ app.post("/api/buscar-ids", async (req, res) => {
     const page    = await browser.newPage();
     let ids       = null;
 
+    await page.setUserAgent(
+      "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    );
+    await page.setExtraHTTPHeaders({
+      "Accept-Language": "pt-BR,pt;q=0.9,en;q=0.8",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    });
+    
     page.on("response", async (response) => {
       if (response.url().includes("buscar-checkup")) {
         try { ids = await response.json(); } catch (_) {}
