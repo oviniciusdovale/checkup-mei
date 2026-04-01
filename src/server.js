@@ -63,7 +63,7 @@ app.post("/api/buscar-ids", async (req, res) => {
       const check = setInterval(() => {
         if (ids) { clearInterval(check); resolve(); }
       }, 200);
-      setTimeout(() => { clearInterval(check); resolve(); }, 15000);
+      setTimeout(() => { clearInterval(check); resolve(); }, 30000);
     });
 
     await browser.close();
